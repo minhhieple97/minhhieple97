@@ -1,4 +1,4 @@
-"""Draws the animated profile images: assets/{hero,brief,part,skills,own}-*.svg.
+"""Draws the animated profile images: assets/{hero,brief,part,skills,voice,office-combat,shorts,long-story-short}*.svg.
 
 Text is converted to outlines, so edit the copy here and rebuild:
 
@@ -6,8 +6,11 @@ Text is converted to outlines, so edit the copy here and rebuild:
 
 Fonts (Newsreader and DM Mono, both OFL) are downloaded once into ~/.cache.
 Every animation rests on a complete picture for visitors who prefer reduced motion.
+assets/long-story-short*.avif and the MP4 are renders from Anything To Short, not drawn here.
 """
 from canvas import INK, PAPER, THEMES, Canvas
+from shorts import combat, sheet, voice
+from story import story
 
 UNDER = dict(line="#3d3e37", card="#1d1e19", text=PAPER, soft="#b4b2ab", dim="#5b5d55", sage="#a9c2bb")
 U = UNDER
@@ -331,7 +334,7 @@ def part(theme):
 PLACES = ["klarva", "Digital Group", "Audience Serv", "Finhay", "My own time"]
 SKILLS = [("Frontend", "React, TypeScript", "", "", "", "React, Next.js"),
           ("Backend", "Python, REST APIs", "NestJS", "", "NestJS", "NestJS"),
-          ("AI", "LLMs, RAG, evals", "PR automation", "", "", "Menu reading"),
+          ("AI", "LLMs, RAG, evals", "PR automation", "", "", "LLMs, TTS, FLUX"),
           ("Compute", "Lambda, ECS Fargate", "Lambda", "Lambda", "", "Workers"),
           ("Queues", "SQS, EventBridge", "RabbitMQ, SQS", "Kinesis", "SQS", "BullMQ"),
           ("Data", "DynamoDB, S3", "DynamoDB, Redis", "DynamoDB", "MongoDB", "PostgreSQL"),
@@ -394,89 +397,9 @@ def skills(theme):
     c.save(f"skills-{theme}-mobile.svg")
 
 
-# ---------------------------------------------------------------- on my own time
-# Each scene is 269 x 150.
-
-def art_stock(c):
-    secs = 8
-    for k in range(20):
-        x, y = 54 + (k % 5) * 34, 22 + (k // 5) * 29
-        c.rect(x, y, 26, 21, "none", U["dim"], 3)
-        c.rect(x, y, 26, 21, U["sage"], r=3, extra=f'opacity="0" class="{c.anim([(0, "opacity:1"), (.8 + k * .18, "opacity:1"), (.95 + k * .18, "opacity:0"), (7.6, "opacity:0"), (8, "opacity:1")], secs)}"')
-    c.group(cls=c.show(4.6, 7.4, secs, fade=.15))
-    c.rect(76, 58, 126, 36, INK)
-    c.rect(72, 54, 126, 36, PAPER)
-    c.text(135, 77, "SOLD OUT", "monom", 15, INK, 1, "middle")
-    c.end()
-
-
-def art_cards(c):
-    secs = 6
-    c.add(f'<path d="M36 18h146a5 5 0 0 1 5 5v28a5 5 0 0 1 -5 5H52l-12 10v-10h-4a5 5 0 0 1 -5 -5v-28a5 5 0 0 1 5 -5z" fill="{PAPER}"/>')
-    c.text(44, 42, "Five minutes?", "mono", 14.5, INK)
-    c.text(198, 42, "22:30", "mono", 13, U["soft"])
-    for k, x in enumerate((44, 107, 170)):
-        lift = [(0, "transform:translateY(0)"), (.5 + k * 1.8, "transform:translateY(0)"), (.9 + k * 1.8, "transform:translateY(-14px)"),
-                (1.7 + k * 1.8, "transform:translateY(-14px)"), (2.1 + k * 1.8, "transform:translateY(0)"), (6, "transform:translateY(0)")]
-        c.add(f'<g class="{c.anim(lift, secs, "ease-in-out")}">')
-        c.rect(x, 90, 55, 80, U["card"], U["sage"], 4, 'stroke-width="1.5"')
-        c.line(f"M{x + 11} 108h33M{x + 11} 118h24M{x + 11} 128h29", U["sage"], 2.5)
-        c.end()
-
-
-def art_menu(c):
-    secs = 6
-    c.rect(38, 18, 78, 114, PAPER, r=2)
-    for k in range(5):
-        c.line(f"M50 {38 + k * 19}h{(34, 28, 36, 26, 32)[k]}M96 {38 + k * 19}h8", INK, 2.5)
-    beam = c.anim([(0, "transform:translateY(0);opacity:0"), (.3, "transform:translateY(0);opacity:1"), (2.6, "transform:translateY(98px);opacity:1"),
-                   (2.9, "transform:translateY(98px);opacity:0"), (6, "transform:translateY(98px);opacity:0")], secs)
-    c.rect(30, 24, 94, 4, U["sage"], extra=f'opacity="0" class="{beam}"')
-    c.line("M134 75h22M150 70l6 5l-6 5", U["dim"], 1.5)
-    c.rect(172, 14, 66, 122, U["card"], U["soft"], 9)
-    for k in range(4):
-        y = 26 + k * 26
-        c.add(f'<g class="{c.show(.7 + k * .5, 5.4, secs, fade=.25)}">')
-        c.rect(181, y, 18, 18, U["sage"], r=2)
-        c.line(f"M205 {y + 5}h24M205 {y + 13}h15", U["soft"], 2.5)
-        c.end()
-
-
-OWN_ITEMS = [(art_stock, "flash-sale-system", "100 units, none oversold"),
-             (art_cards, "office-combat", "Three replies to overtime"),
-             (art_menu, "PocketPlate.ai", "Paper menu to storefront")]
-OWN = ("Three side projects by Hiep",
-       "Three animated scenes. flash-sale-system: a grid of stock empties until it is sold out. office-combat: a 22:30 message "
-       "asks for five minutes and three reply cards rise. PocketPlate.ai: a paper menu is scanned into a phone storefront.")
-
-
-def own(theme):
-    t = THEMES[theme]
-
-    def tile(c, x, y, w, k):
-        art, title, caption = OWN_ITEMS[k]
-        c.rect(x + .5, y + .5, w - 1, 219, t["bg"], t["line"], 8)
-        c.add(f'<clipPath id="t{k}"><path d="M{x} {y + 150}V{y + 8}a8 8 0 0 1 8 -8h{w - 16}a8 8 0 0 1 8 8v142z"/></clipPath><g clip-path="url(#t{k})">')
-        c.rect(x, y, w, 150, U["card"] if theme == "dark" else INK)
-        c.group(x + (w - 269) / 2, y)
-        art(c)
-        c.end()
-        c.end()
-        size = 14 if w < 300 else 15.5
-        c.text(x + 20, y + 182, title, "serif", 23, t["text"])
-        c.text(x + 20, y + 204, caption, "mono", size - 1, t["soft"], fit=w - 36)
-
-    c = Canvas(840, 220, *OWN)
-    for k in range(3):
-        tile(c, k * 285.5, 0, 269, k)
-    c.save(f"own-{theme}.svg")
-    c = Canvas(400, 692, *OWN)
-    for k in range(3):
-        tile(c, 0, k * 236, 400, k)
-    c.save(f"own-{theme}-mobile.svg")
-
-
 if __name__ == "__main__":
     for name in THEMES:
-        for draw in (hero, brief, part, skills, own):
+        for draw in (hero, brief, part, skills, voice, combat):
             draw(name)
+    sheet()
+    story()
