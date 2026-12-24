@@ -15,8 +15,7 @@
   <a href="https://www.linkedin.com/in/minhhieple97">LinkedIn</a> &nbsp;·&nbsp;
   <a href="mailto:leminhhiep97@outlook.com.vn">Email</a> &nbsp;·&nbsp;
   +84&nbsp;889&nbsp;644&nbsp;797 &nbsp;·&nbsp;
-  <a href="./RESUME.md">CV</a> &nbsp;·&nbsp;
-  <a href="https://drive.google.com/file/d/15OEI6OIdsKSKwFB1d7kOZsQNXO5Np4G2/view?usp=sharing">CV as PDF</a>
+  <a href="./RESUME.md">CV</a>
 </p>
 
 Hi, I'm Hiep, a full stack software engineer in Vietnam. The line above is how [KLAR.ai introduces me](https://klar-ai.com/who/), and it's a fair job description.
