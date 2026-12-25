@@ -87,12 +87,6 @@ Senior Full-Stack Engineer with **7+ years of experience** and deep backend spec
 
 ---
 
-### Side Project
-
-- **[PocketPlate.ai](https://pocketplate.ai)** — Built and launched an AI-driven platform enabling restaurants to create digital storefronts, digitize menus via AI-powered OCR, and accept online Stripe payments in under five minutes (`Supabase`, `Vercel`, `Stripe`).
-
----
-
 ### Certifications & Education
 
 - **Certification:** AWS Certified Solutions Architect – Associate
