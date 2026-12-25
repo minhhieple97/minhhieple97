@@ -8,7 +8,6 @@
 
 <p align="center">
   <a href="./README.md"><strong>← Back to GitHub Profile</strong></a> &nbsp;·&nbsp;
-  <a href="https://drive.google.com/file/d/15OEI6OIdsKSKwFB1d7kOZsQNXO5Np4G2/view?usp=sharing"><strong>Download PDF Version ↓</strong></a> &nbsp;·&nbsp;
   <a href="https://www.linkedin.com/in/minhhieple97"><strong>LinkedIn ↗</strong></a> &nbsp;·&nbsp;
   <a href="mailto:leminhhiep97@outlook.com.vn"><strong>Email ↗</strong></a>
 </p>
@@ -87,6 +86,15 @@ Senior Full-Stack Engineer with **7+ years of experience** and deep backend spec
 
 ---
 
+### Side Project
+
+- **[Anything To Short](https://anything-to-short.pages.dev)** — Built an AI video studio that turns books, posts, and podcasts into narrated vertical videos (`Next.js`, `TypeScript`, `SQLite`, `BullMQ`, `Redis`, `Remotion`).
+  - Designed the pipeline around the voiceover: it is recorded first, and its word-level timestamps set when each cut, picture, and sound lands.
+  - Constrained model output in code: the formatting step returns line numbers instead of text, so it cannot change a word of the script, and a scene plan that breaks a rule goes back to the model.
+  - Split the work across seven job queues, so a slow render never holds up a voiceover, and covered it with **`10,000+ tests`** that use local fakes for every outside service.
+
+---
+
 ### Certifications & Education
 
 - **Certification:** AWS Certified Solutions Architect – Associate
@@ -95,6 +103,5 @@ Senior Full-Stack Engineer with **7+ years of experience** and deep backend spec
 ---
 
 <p align="center">
-  <a href="./README.md"><strong>← Back to GitHub Profile</strong></a> &nbsp;·&nbsp;
-  <a href="https://drive.google.com/file/d/15OEI6OIdsKSKwFB1d7kOZsQNXO5Np4G2/view?usp=sharing"><strong>Download Original PDF CV ↓</strong></a>
+  <a href="./README.md"><strong>← Back to GitHub Profile</strong></a>
 </p>
